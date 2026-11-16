@@ -62,6 +62,12 @@
     card.append(meta, element(headingLevel, item.title));
     item.text.forEach(text => card.append(element('p', text)));
     if (item.refs?.length) card.append(references(item.refs));
+    const vaccineNode = {'baby-vaccine-first': 'birth', 'baby-hepb-second': '1m'}[item.id];
+    if (vaccineNode) {
+      const vaccineLink = element('a', '查看北京疫苗接种参考 →', 'postpartum-vaccine-link');
+      vaccineLink.href = '#growth/vaccines/' + vaccineNode;
+      card.append(vaccineLink);
+    }
     const addTask = element('button', '加入家庭待办', 'postpartum-add-task');
     addTask.type = 'button';
     addTask.dataset.familyTask = item.title;

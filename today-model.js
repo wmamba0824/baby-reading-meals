@@ -12,6 +12,17 @@
   function todayString(now = new Date()) {
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   }
+  function completedMonths(birthDate, referenceDate) {
+    const birth = dateNumber(birthDate);
+    const reference = dateNumber(referenceDate);
+    if (birth === null || reference === null || birth > reference) return null;
+
+    const [birthYear, birthMonth, birthDay] = birthDate.split('-').map(Number);
+    const [year, month, day] = referenceDate.split('-').map(Number);
+    const endOfMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const anniversary = Math.min(birthDay, endOfMonth);
+    return (year - birthYear) * 12 + month - birthMonth - Number(day < anniversary);
+  }
   function validate(input, now = new Date()) {
     const today = dateNumber(todayString(now));
     if (!input || !['expecting', 'born'].includes(input.phase)) return '请选择目前的阶段。';
@@ -49,5 +60,5 @@
       mealDay: born ? age % 42 + 1 : 1, mealPreview: !born, mealCycle: born && age >= 42,
       storyDay: readingTotal % 100 + 1, storyRound: Math.floor(readingTotal / 100) + 1};
   }
-  window.BABY_TODAY = {dateNumber, todayString, validate, state};
+  window.BABY_TODAY = {dateNumber, todayString, completedMonths, validate, state};
 })();

@@ -5,17 +5,18 @@
   <meta name="description" content="Baby：今日三餐、故事与母婴照护安排，100 天陪伴朗读、生产指南、42 天月子餐与母婴产后时间轴。按时间查宝宝筛查、接种和照护，以及妈妈复诊与恢复事项。">
   <meta name="theme-color" content="#152b46"><title>Baby · 育儿与陪伴</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23152b46'/%3E%3Cpath d='M7 8h8v17H7zm10 0h8v17h-8' fill='%23f4cb76'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261024-today-1"><script defer src="stories.js"></script><script defer src="more-stories.js"></script><script defer src="expanded-stories.js"></script><script defer src="app.js?v=20261024-today-1"></script><script defer src="meal-plan.js?v=20261007-2"></script><script defer src="food-data.js"></script><script defer src="meal-nutrition.js?v=20261007-2"></script><script defer src="meal-plan-ui.js?v=20261024-today-1"></script><script defer src="community-data.js"></script><script defer src="meals.js"></script><script defer src="birth-data.js?v=20261011-birth-1"></script><script defer src="birth-checklist.js?v=20261011-birth-1"></script><script defer src="birth-ui.js?v=20261011-birth-1"></script>
-  <script defer src="postpartum-data.js?v=20261104-gas-1"></script><script defer src="skin-data.js?v=20261109-skin-1"></script><script defer src="postpartum-ui.js?v=20261114-family-1"></script>
-  <script defer src="today-model.js?v=20261024-today-1"></script><script defer src="today-ui.js?v=20261108-dashboard-1"></script>
+  <link rel="stylesheet" href="styles.css?v=20261024-today-1"><script defer src="stories.js"></script><script defer src="more-stories.js"></script><script defer src="expanded-stories.js"></script><script defer src="app.js?v=20261116-vaccines-1"></script><script defer src="meal-plan.js?v=20261007-2"></script><script defer src="food-data.js"></script><script defer src="meal-nutrition.js?v=20261007-2"></script><script defer src="meal-plan-ui.js?v=20261024-today-1"></script><script defer src="community-data.js"></script><script defer src="meals.js"></script><script defer src="birth-data.js?v=20261011-birth-1"></script><script defer src="birth-checklist.js?v=20261011-birth-1"></script><script defer src="birth-ui.js?v=20261011-birth-1"></script>
+  <script defer src="postpartum-data.js?v=20261116-vaccines-1"></script><script defer src="skin-data.js?v=20261109-skin-1"></script><script defer src="postpartum-ui.js?v=20261116-vaccines-1"></script>
+  <script defer src="today-model.js?v=20261116-vaccines-1"></script><script defer src="vaccine-data.js?v=20261116-vaccines-1"></script><script defer src="growth-ui.js?v=20261116-vaccines-1"></script><script defer src="today-ui.js?v=20261116-vaccines-1"></script>
   <link rel="stylesheet" href="today.css?v=20261108-dashboard-1">
   <link rel="stylesheet" href="gas.css?v=20261104-gas-1">
   <link rel="stylesheet" href="dashboard.css?v=20261114-family-1">
-  <script defer src="family-tasks.js?v=20261114-family-1"></script>
+  <script defer src="family-tasks.js?v=20261116-vaccines-1"></script>
+  <link rel="stylesheet" href="growth.css?v=20261116-vaccines-1">
 </head>
 <body>
   <header class="header"><a class="brand" href="#today" aria-label="Baby 首页"><span class="brand-icon" aria-hidden="true">✦</span> Baby</a><span class="header-note">陪伴宝宝，照顾自己</span></header>
-  <nav class="section-nav" aria-label="项目功能"><a id="today-nav" href="#today" aria-current="page">今日</a><a id="stories-nav" href="#stories">育儿故事</a><a id="birth-nav" href="#birth">生产指南</a><a id="meals-nav" href="#meals">月子餐</a><a id="postpartum-nav" href="#postpartum">产后时间轴</a></nav>
+  <nav class="section-nav" aria-label="项目功能"><a id="today-nav" href="#today" aria-current="page">今日</a><a id="stories-nav" href="#stories">育儿故事</a><a id="birth-nav" href="#birth">生产指南</a><a id="meals-nav" href="#meals">月子餐</a><a id="postpartum-nav" href="#postpartum">产后时间轴</a><a id="growth-nav" href="#growth/vaccines">成长轨迹</a></nav>
 
   <main id="home" class="library today-home">
     <div class="dashboard-heading"><div><p class="eyebrow">BABY · DAILY DASHBOARD</p><h2>你家的今日看板</h2></div><span>陪伴宝宝，也照顾自己</span></div>
@@ -25,6 +26,14 @@
     </section>
     <dl id="today-profile" class="dashboard-profile" aria-label="宝宝与今日安排概览"></dl>
     <nav class="dashboard-actions" aria-label="今日快捷入口"><a href="#postpartum">🗓️ <span>产后时间轴<small>核对妈妈与宝宝的安排</small></span><b aria-hidden="true">↗</b></a><a id="dashboard-meal-link" href="#meals/day/1">🥣 <span>今日详细餐谱<small>食材份量与做法</small></span><b aria-hidden="true">↗</b></a><a href="#postpartum/skin/mother">✧ <span>瘢痕与妊娠纹<small>妈妈的皮肤护理指南</small></span><b aria-hidden="true">↗</b></a><a href="#postpartum/gas/baby">🌿 <span>排气与安抚<small>温和照护和就医提示</small></span><b aria-hidden="true">↗</b></a></nav>
+    <section class="today-card vaccine-preview" aria-labelledby="vaccine-preview-title">
+      <div>
+        <p class="eyebrow">成长轨迹 · 北京</p>
+        <h2 id="vaccine-preview-title">近期接种</h2>
+        <p id="vaccine-preview-info">按年龄查常规疫苗和北京预约方式。</p>
+      </div>
+      <a class="today-button" href="#growth/vaccines">查看接种时间轴 →</a>
+    </section>
     <section id="family-tasks" class="today-card family-tasks" aria-labelledby="family-tasks-title" tabindex="-1" hidden>
       <div class="family-tasks-header">
         <div><h2 id="family-tasks-title">家庭待办</h2><p id="family-count"></p></div>
@@ -80,6 +89,48 @@
     <nav class="today-shortcuts" aria-label="查看全部内容"><a href="#stories">全部故事 →</a><a href="#birth">生产指南 →</a><a href="#meals">42 天菜单 →</a><a href="#postpartum">完整产后时间轴 →</a></nav>
     <footer>今天可以慢一点，照顾宝宝，也照顾自己。</footer>
     <noscript><p>开启 JavaScript 后可显示今日安排和日期设置。</p></noscript>
+  </main>
+  <main id="growth" class="library growth-guide" hidden>
+    <section class="intro growth-intro" aria-labelledby="growth-title">
+      <div>
+        <p class="eyebrow">成长轨迹</p>
+        <h1 id="growth-title" tabindex="-1">北京儿童疫苗接种</h1>
+        <p class="intro-text">从出生到学龄，按年龄查儿童常规接种节点。</p>
+      </div>
+      <div class="daily-note"><span>接种地区</span><strong>北京</strong><small>资料核查于 2026 年 11 月 16 日</small></div>
+    </section>
+    <section class="growth-panel growth-age" aria-label="宝宝年龄与下一参考节点">
+      <div><p class="eyebrow">宝宝年龄</p><p id="growth-age-value">尚未设置出生日期</p></div>
+      <div><p class="eyebrow">下个年龄节点</p><p id="growth-next-value">设置生日后查看</p></div>
+      <p class="growth-muted">按实际出生日期和日历估算。接种日期请看接种证与门诊预约。<a href="#today">到「今日」设置出生日期 →</a></p>
+    </section>
+    <nav class="growth-jumps" aria-label="按年龄查疫苗">
+      <a href="#growth/vaccines/birth">出生至 11 月龄</a>
+      <a href="#growth/vaccines/1y">1 至 6 周岁</a>
+      <a href="#growth/vaccines/grade4">学龄与青少年</a>
+    </nav>
+    <section class="growth-panel growth-verify" aria-labelledby="growth-verify-title">
+      <h2 id="growth-verify-title">北京接种前，先核对这两处</h2>
+      <ul>
+        <li>国家 2026 年版把<a href="#growth/vaccines/8m">乙脑首剂</a>列在 8 月龄，北京市 2025 年版列在 1 周岁。接近 8 月龄时，请先问北京接种门诊。</li>
+        <li>国家版把<a href="#growth/vaccines/6y">A 群 C 群流脑后续一剂</a>列在 6 周岁，北京市版列在小学四年级。接近 6 周岁时，请带接种记录核对。</li>
+      </ul>
+      <p class="growth-muted"><a href="https://www.ndcpa.gov.cn/jbkzzx/c100014/common/content/content_2073005020766703616.html" target="_blank" rel="noopener noreferrer">国家免疫规划 2026 年版</a> · <a href="https://jkj.beijing.gov.cn/zwgk/tzgg/202609/P020260901521850910358.pdf" target="_blank" rel="noopener noreferrer">北京市免疫规划 2025 年版（PDF）</a></p>
+    </section>
+    <details class="growth-panel growth-service">
+      <summary>北京门诊预约与接种证</summary>
+      <p>在「京通」搜索「免疫服务」，进入「疫苗预约」查门诊和可约时段，也可电话咨询辖区接种门诊。外地接种过的孩子首次在北京接种，请带纸质接种证现场核验。</p>
+      <p><a href="https://www.bjcdc.org/cdcmodule/zxfw/qscg/index.shtml" target="_blank" rel="noopener noreferrer">查北京市接种门诊</a> · <a href="https://jkj.beijing.gov.cn/zwgk/gzdt/202509/t20250903_4189934.html" target="_blank" rel="noopener noreferrer">电子接种证申领</a></p>
+    </details>
+    <p class="growth-muted">有漏种、早产、特殊健康情况或用过其他种类疫苗时，带记录请接种门诊核对剂次和间隔。漏种通常只补缺少的剂次。</p>
+    <div id="growth-vaccine-list"></div>
+    <section class="growth-panel growth-service" aria-labelledby="growth-extra-title">
+      <h2 id="growth-extra-title">季节接种与入学查验</h2>
+      <p><strong>流感</strong>　中国疾控中心 2026—2027 季指南建议满 6 月龄且无接种禁忌的人接种。北京本季在校中小学生属于免费人群，其他孩子的费用、剂次和预约请问门诊。<a href="https://ivdc.chinacdc.cn/cnic/fascc/202609/t20260903_1839790.htm" target="_blank" rel="noopener noreferrer">流感技术指南</a> · <a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260908_4855184.html" target="_blank" rel="noopener noreferrer">北京本季安排</a></p>
+      <p><strong>水痘</strong>　北京市文件把学校或托幼机构疫情应急接种单独列出。日常接种的年龄、剂次和费用可向门诊咨询。<a href="https://jkj.beijing.gov.cn/zwgk/tzgg/202609/P020260901521850910358.pdf" target="_blank" rel="noopener noreferrer">北京市程序说明</a></p>
+      <p><strong>入托入学</strong>　留好预防接种证，按托幼机构或学校的查验通知核对记录。<a href="https://wjw.beijing.gov.cn/zwgk_20040/ylws/202107/t20210723_2447484.html" target="_blank" rel="noopener noreferrer">北京市查验工作方案</a></p>
+    </section>
+    <noscript><p>开启 JavaScript 后可查看按年龄排列的接种参考。也可直接打开上方官方程序。</p></noscript>
   </main>
   <main id="postpartum" class="library postpartum-guide" hidden>
     <section class="intro postpartum-intro"><div><p class="eyebrow">出生以后，一起慢慢适应</p><h1 id="postpartum-main-title">产后时间轴</h1><p class="intro-text">宝宝的筛查与照护 · 妈妈的复诊与恢复</p></div><div class="daily-note"><span>从出生到产后随访</span><strong>看准时间<br>记住要事</strong><small>宝宝与妈妈 · 分开查阅</small></div></section>

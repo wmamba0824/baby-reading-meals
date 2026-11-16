@@ -88,17 +88,20 @@
     const isMeals = /^#meals(?:\/day\/\d+)?$/.test(location.hash);
     const isBirth = /^#birth(?:\/[a-z-]+)?$/.test(location.hash);
     const isPostpartum = location.hash === '#postpartum' || location.hash.startsWith('#postpartum/');
-    const isToday = !story && !isMeals && !isBirth && !isPostpartum && location.hash !== '#stories';
+    const isGrowth = /^#growth(?:\/vaccines(?:\/[a-z0-9]+)?)?$/.test(location.hash);
+    const isToday = !story && !isMeals && !isBirth && !isPostpartum && !isGrowth && location.hash !== '#stories';
     const enteringToday = isToday && $('home').hidden;
     const enteringMeals = isMeals && $('meals').hidden;
     const enteringBirth = isBirth && $('birth').hidden;
     const enteringPostpartum = isPostpartum && $('postpartum').hidden;
+    const enteringGrowth = isGrowth && $('growth').hidden;
     $('home').hidden = !isToday;
-    $('library').hidden = isToday || !!story || isMeals || isBirth || isPostpartum; $('reader').hidden = !story; $('meals').hidden = !isMeals; $('birth').hidden = !isBirth; $('postpartum').hidden = !isPostpartum;
-    const activeNav = isToday ? 'today-nav' : isPostpartum ? 'postpartum-nav' : isBirth ? 'birth-nav' : isMeals ? 'meals-nav' : 'stories-nav';
-    for (const navId of ['today-nav', 'stories-nav', 'birth-nav', 'meals-nav', 'postpartum-nav']) { $(navId).toggleAttribute('aria-current', navId === activeNav); if (navId === activeNav) $(navId).setAttribute('aria-current', 'page'); }
+    $('library').hidden = isToday || !!story || isMeals || isBirth || isPostpartum || isGrowth; $('reader').hidden = !story; $('meals').hidden = !isMeals; $('birth').hidden = !isBirth; $('postpartum').hidden = !isPostpartum; $('growth').hidden = !isGrowth;
+    const activeNav = isToday ? 'today-nav' : isGrowth ? 'growth-nav' : isPostpartum ? 'postpartum-nav' : isBirth ? 'birth-nav' : isMeals ? 'meals-nav' : 'stories-nav';
+    for (const navId of ['today-nav', 'stories-nav', 'birth-nav', 'meals-nav', 'postpartum-nav', 'growth-nav']) { $(navId).toggleAttribute('aria-current', navId === activeNav); if (navId === activeNav) $(navId).setAttribute('aria-current', 'page'); }
     if (isToday) { restoring = false; document.title = '今日 · Baby'; if (enteringToday) window.scrollTo(0, 0); if (id) { toast('这个故事不存在，已返回书架。'); history.replaceState(null, '', '#stories'); route(); } return; }
     if (isPostpartum) { restoring = false; document.title = '产后时间轴 · Baby'; if (enteringPostpartum) window.scrollTo(0, 0); return; }
+    if (isGrowth) { restoring = false; document.title = '疫苗接种 · 成长轨迹 · Baby'; if (enteringGrowth) window.scrollTo(0, 0); return; }
     if (isBirth) { restoring = false; document.title = '生产指南 · Baby'; if (enteringBirth) window.scrollTo(0, 0); return; }
     if (isMeals) { restoring = false; document.title = '42 天月子餐 · Baby'; if (enteringMeals) window.scrollTo(0, 0); return; }
     if (!story) { restoring = false; document.title = 'Baby · 育儿与陪伴'; render(); window.scrollTo(0, 0); if (id) { toast('这个故事不存在，已返回书架。'); history.replaceState(null, '', location.pathname + location.search); } return; }

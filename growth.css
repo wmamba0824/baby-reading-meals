@@ -1,0 +1,240 @@
+.today-home .vaccine-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+
+.vaccine-preview .eyebrow,
+.growth-age .eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+.vaccine-preview h2,
+.growth-panel h2,
+.vaccine-group h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+#vaccine-preview-info {
+  margin: 7px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.postpartum-vaccine-link {
+  display: block;
+  width: fit-content;
+  padding-block: 8px;
+}
+
+.growth-guide .growth-intro {
+  margin-bottom: 18px;
+}
+
+.growth-panel,
+.vaccine-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  line-height: 1.75;
+}
+
+.growth-panel {
+  margin: 14px 0;
+}
+
+.growth-age {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 22px;
+}
+
+.growth-age div > p:last-child {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 650;
+}
+
+.growth-age > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.growth-muted,
+.vaccine-refs {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.growth-service p:last-child,
+.growth-verify p:last-child {
+  margin-bottom: 0;
+}
+
+.growth-service summary {
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.growth-jumps,
+.vaccine-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.growth-jumps {
+  margin: 18px 0;
+}
+
+.growth-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.growth-verify ul,
+.vaccine-card ul {
+  margin: 10px 0;
+  padding-left: 1.3em;
+}
+
+.growth-verify li + li {
+  margin-top: 6px;
+}
+
+.vaccine-group {
+  margin: 24px 0;
+}
+
+.vaccine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 12px;
+}
+
+.vaccine-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  scroll-margin-top: 16px;
+}
+
+.vaccine-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+}
+
+.vaccine-card h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.vaccine-card .growth-muted,
+.vaccine-refs {
+  margin: 0 0 10px;
+}
+
+.vaccine-age-badge {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--blue);
+  font-size: 12px;
+}
+
+.vaccine-task-button {
+  min-height: 44px;
+  margin-top: auto;
+}
+
+@media screen {
+  .growth-verify {
+    border-color: #78576a;
+    background: #292438;
+  }
+
+  .growth-verify h2 {
+    color: #ffdab7;
+  }
+
+  .vaccine-card[data-age-stage="current"] {
+    border-color: #60cedb;
+    background: #132b3d;
+  }
+
+  .vaccine-card[data-age-stage="next"] {
+    border-color: #ad95ef;
+    background: #21233d;
+  }
+
+  .growth-jumps a:hover {
+    background: var(--blue);
+  }
+}
+
+@media (max-width: 920px) {
+  .vaccine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  body .section-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+  }
+
+  .section-nav a {
+    justify-content: center;
+    padding-inline: 5px;
+    text-align: center;
+  }
+
+  .growth-panel,
+  .vaccine-card {
+    padding: 15px;
+  }
+
+  .vaccine-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .growth-jumps,
+  .vaccine-task-button {
+    display: none !important;
+  }
+
+  .vaccine-grid {
+    display: block;
+  }
+
+  .vaccine-card {
+    break-inside: avoid;
+    margin-bottom: 8px;
+  }
+}

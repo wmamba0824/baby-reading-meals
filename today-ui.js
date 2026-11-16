@@ -152,6 +152,9 @@
     renderStory(state); renderMeals(state); renderCare(state); renderDaily(state);
     $('today-warning-link').href = configured && state.born ? '#postpartum' : '#birth';
     $('today-warning-link').textContent = configured && state.born ? '查看妈妈与宝宝的警示情况 →' : '查看孕产期警示情况 →';
+    window.dispatchEvent(new CustomEvent('baby:todayrender', {
+      detail: {birthDate: configured && state.born ? profile.birthDate : '', today: state.today}
+    }));
   }
   $('home-phase').addEventListener('change', phaseFields);
   $('home-form').addEventListener('submit', event => {

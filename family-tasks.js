@@ -14,7 +14,7 @@
   const list = $('family-list');
   const status = $('family-status');
   const filters = [...section.querySelectorAll('[data-task-filter]')];
-  const sourcePattern = /^#postpartum(?:\/[a-z0-9-]+){0,2}$/;
+  const sourcePattern = /^#(?:postpartum(?:\/[a-z0-9-]+){0,2}|growth\/vaccines(?:\/[a-z0-9]+)?)$/;
   let tasks = [];
   let filter = 'today';
   let editing = null;
@@ -105,7 +105,7 @@
       task.date, task.person && `负责人：${task.person}`, !task.done && task.date < today && '已过期'
     ].filter(Boolean).join(' · ')));
     if (sourcePattern.test(task.source || '')) {
-      const link = node('a', '查看时间轴依据');
+      const link = node('a', task.source.startsWith('#growth/') ? '查看疫苗接种参考' : '查看时间轴依据');
       link.href = task.source;
       body.append(link);
     }

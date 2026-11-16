@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {JSDOM} = (() => { try { return require('jsdom'); } catch { return require(path.resolve(__dirname, '../../test-runtime/node_modules/jsdom')); } })();
 const dir = path.resolve(__dirname, '..');
-const assets = ['stories.js','more-stories.js','expanded-stories.js','app.js','meal-plan.js','food-data.js','meal-nutrition.js','meal-plan-ui.js','birth-data.js','birth-checklist.js','birth-ui.js','postpartum-data.js','skin-data.js','postpartum-ui.js','today-model.js','today-ui.js','family-tasks.js'];
+const assets = ['stories.js','more-stories.js','expanded-stories.js','app.js','meal-plan.js','food-data.js','meal-nutrition.js','meal-plan-ui.js','birth-data.js','birth-checklist.js','birth-ui.js','postpartum-data.js','skin-data.js','postpartum-ui.js','today-model.js','vaccine-data.js','growth-ui.js','today-ui.js','family-tasks.js'];
 function setup({hash = '', seed = {}, blocked = false} = {}) {
   const dom = new JSDOM(fs.readFileSync(path.join(dir,'index.html'),'utf8'), {url:'https://example.test/baby/' + hash, runScripts:'outside-only', pretendToBeVisual:true});
   const w = dom.window, errors = [], scrolls = [], writes = [];
@@ -21,6 +21,44 @@ function setup({hash = '', seed = {}, blocked = false} = {}) {
   return {dom,w,$,navigate,fill,errors,scrolls,writes};
 }
 const localDate = (year,month,day) => new Date(year,month-1,day,12);
+
+test('Beijing vaccine guide links from postpartum, shows age references, and requires a real appointment date', t => {
+  const s = setup({hash:'#postpartum/month-1/baby'});
+  t.after(() => s.dom.window.close());
+  const taskKey = 'baby:family-tasks:v1';
+  const link = s.$('postpartum-panel').querySelector('a[href="#growth/vaccines/1m"]');
+  assert.ok(link);
+  s.navigate(link.hash);
+  assert.equal(s.$('growth').hidden, false);
+  assert.equal(s.$('postpartum').hidden, true);
+  assert.equal(s.$('growth-nav').getAttribute('aria-current'), 'page');
+  assert.equal(s.w.document.activeElement.id, 'vaccine-1m');
+  assert.equal(s.$('growth-age-value').textContent, '尚未设置出生日期');
+  assert.match(s.$('vaccine-2m').closest('article').textContent, /百白破疫苗第 1 剂/);
+  assert.match(s.$('vaccine-8m').closest('article').textContent, /2026 年版列 8 月龄.*2025 年版列 1 周岁/);
+  assert.match(s.$('vaccine-6y').closest('article').textContent, /2026 年版列 6 周岁.*2025 年版列小学四年级/);
+  assert.match(s.$('vaccine-13y').closest('article').textContent, /女孩/);
+  assert.equal(s.writes.length, 0);
+
+  s.navigate('#today');
+  s.fill({phase:'born', birthDate:s.w.BABY_TODAY.todayString(), feeding:'nonlactating'});
+  assert.match(s.$('vaccine-preview-info').textContent, /下个年龄节点 1 月龄/);
+  assert.equal(s.$('vaccine-birth').closest('article').dataset.ageStage, 'current');
+  assert.equal(s.$('vaccine-1m').closest('article').dataset.ageStage, 'next');
+  s.navigate('#growth/vaccines/1m');
+  s.$('vaccine-1m').closest('article').querySelector('[data-family-task]').click();
+  s.navigate('#family-tasks');
+  assert.equal(s.$('family-date').value, '');
+  s.$('family-form').requestSubmit();
+  assert.equal(s.w.localStorage.getItem(taskKey), null);
+  s.$('family-date').value = '2099-01-06';
+  s.$('family-form').requestSubmit();
+  const [task] = JSON.parse(s.w.localStorage.getItem(taskKey));
+  assert.equal(task.date, '2099-01-06');
+  assert.equal(task.source, '#growth/vaccines/1m');
+  assert.equal(s.$('family-list').querySelector('a').hash, task.source);
+  assert.equal(s.errors.length, 0);
+});
 
 test('family tasks preserve chosen dates, guide sources and completion across reloads', () => {
   const key = 'baby:family-tasks:v1';
@@ -55,6 +93,12 @@ test('family tasks preserve chosen dates, guide sources and completion across re
 test('civil dates, leap years and stage boundaries do not depend on elapsed hours', () => {
   const s = setup(), m = s.w.BABY_TODAY;
   assert.equal(m.dateNumber('2024-02-29') + 1, m.dateNumber('2024-03-01'));
+  assert.equal(m.completedMonths('2026-01-31', '2026-02-27'), 0);
+  assert.equal(m.completedMonths('2026-01-31', '2026-02-28'), 1);
+  assert.equal(m.completedMonths('2024-02-29', '2025-02-28'), 12);
+  assert.equal(m.completedMonths('2026-12-15', '2027-02-14'), 1);
+  assert.equal(m.completedMonths('2026-12-15', '2027-02-15'), 2);
+  assert.equal(m.completedMonths('2026-12-15', '2026-12-14'), null);
   for (const invalid of ['2023-02-29','2026-13-01','2026-02-30','not-a-date','2026-1-1']) assert.equal(m.dateNumber(invalid),null);
   const p = {phase:'born',birthDate:'2026-10-01',feeding:'nonlactating',readingStart:'2026-09-01',readingFirst:1};
   for (const [day, age, meal, stage] of [[1,0,1,'first-day'],[3,2,3,'day-2-3'],[8,7,8,'week-2'],[16,15,16,'month-1'],[29,28,29,'month-1']]) {
@@ -72,7 +116,7 @@ test('civil dates, leap years and stage boundaries do not depend on elapsed hour
 test('default homepage leaves all four original sections accessible and preserves deep links', () => {
   const s = setup();assert.equal(s.$('home').hidden,false);assert.equal(s.$('library').hidden,true);
   assert.equal(s.$('today-nav').getAttribute('aria-current'),'page');assert.equal(s.writes.length,0,'Do not store visitor health dates implicitly');
-  for (const [hash,id] of [['#stories','library'],['#birth/prepare','birth'],['#meals/day/2','meals'],['#postpartum/week-2/baby','postpartum']]) {
+  for (const [hash,id] of [['#stories','library'],['#birth/prepare','birth'],['#meals/day/2','meals'],['#postpartum/week-2/baby','postpartum'],['#growth/vaccines','growth']]) {
     s.navigate(hash); assert.equal(s.$(id).hidden,false,hash);assert.equal(s.$('home').hidden,true,hash);
     assert.equal(s.w.document.querySelectorAll('.section-nav [aria-current="page"]').length,1);
   }
