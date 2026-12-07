@@ -145,3 +145,32 @@ test('unborn, invalid, unavailable storage and older infants show honest states'
   s.fill({phase:'born',birthDate:'2025-01-01',feeding:'nonlactating'});assert.match(s.$('today-meals').textContent,/不是新的产后恢复阶段/);assert.match(s.$('today-daily').textContent,/不把新生儿清单一直套用/);
   assert.equal(s.errors.length,0);s.dom.window.close();
 });
+
+test('vaccine panoramic table, fee filters, clinical history, PK comparison and monthly self-paid notes render cleanly', t => {
+  const s = setup({hash:'#growth/vaccines/table'});
+  t.after(() => s.dom.window.close());
+  assert.equal(s.$('growth').hidden, false);
+  assert.equal(s.w.document.activeElement.id, 'vaccine-table');
+  const rows = () => s.$('growth-vaccine-overview').querySelectorAll('tbody tr');
+  assert.equal(rows().length, 18);
+  assert.match(s.$('growth-vaccine-overview').textContent, /超 100 年/);
+  assert.match(s.$('growth-vaccine-overview').textContent, /12 针/);
+  assert.match(s.$('vaccine-2m').closest('article').textContent, /13 价肺炎/);
+  assert.match(s.$('vaccine-5m').closest('article').textContent, /缓冲补漏/);
+  assert.match(s.$('vaccine-7m').closest('article').textContent, /流感疫苗第 2 剂/);
+
+  s.$('growth-vaccine-overview').querySelector('[data-vaccine-filter="free"]').click();
+  assert.equal(rows().length, 10);
+  s.$('growth-vaccine-overview').querySelector('[data-vaccine-filter="paid"]').click();
+  assert.equal(rows().length, 8);
+  s.$('growth-vaccine-overview').querySelector('[data-vaccine-filter="replace"]').click();
+  assert.ok(rows().length >= 6);
+  s.$('growth-vaccine-overview').querySelector('[data-vaccine-filter="all"]').click();
+  assert.equal(rows().length, 18);
+
+  s.navigate('#growth/vaccines/pk');
+  assert.equal(s.w.document.activeElement.id, 'vaccine-pk');
+  assert.equal(s.$('growth-vaccine-overview').querySelectorAll('.vaccine-pk-card').length, 4);
+  assert.equal(s.writes.length, 0);
+  assert.equal(s.errors.length, 0);
+});

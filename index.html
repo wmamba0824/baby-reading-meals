@@ -7,12 +7,12 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23152b46'/%3E%3Cpath d='M7 8h8v17H7zm10 0h8v17h-8' fill='%23f4cb76'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=20261024-today-1"><script defer src="stories.js"></script><script defer src="more-stories.js"></script><script defer src="expanded-stories.js"></script><script defer src="app.js?v=20261116-vaccines-1"></script><script defer src="meal-plan.js?v=20261007-2"></script><script defer src="food-data.js"></script><script defer src="meal-nutrition.js?v=20261007-2"></script><script defer src="meal-plan-ui.js?v=20261024-today-1"></script><script defer src="community-data.js"></script><script defer src="meals.js"></script><script defer src="birth-data.js?v=20261011-birth-1"></script><script defer src="birth-checklist.js?v=20261011-birth-1"></script><script defer src="birth-ui.js?v=20261011-birth-1"></script>
   <script defer src="postpartum-data.js?v=20261116-vaccines-1"></script><script defer src="skin-data.js?v=20261109-skin-1"></script><script defer src="postpartum-ui.js?v=20261116-vaccines-1"></script>
-  <script defer src="today-model.js?v=20261116-vaccines-1"></script><script defer src="vaccine-data.js?v=20261116-vaccines-1"></script><script defer src="growth-ui.js?v=20261116-vaccines-1"></script><script defer src="today-ui.js?v=20261116-vaccines-1"></script>
+  <script defer src="today-model.js?v=20261116-vaccines-1"></script><script defer src="vaccine-data.js?v=20261206-vaccines-2"></script><script defer src="growth-ui.js?v=20261206-vaccines-2"></script><script defer src="today-ui.js?v=20261116-vaccines-1"></script>
   <link rel="stylesheet" href="today.css?v=20261108-dashboard-1">
   <link rel="stylesheet" href="gas.css?v=20261104-gas-1">
   <link rel="stylesheet" href="dashboard.css?v=20261114-family-1">
   <script defer src="family-tasks.js?v=20261116-vaccines-1"></script>
-  <link rel="stylesheet" href="growth.css?v=20261116-vaccines-1">
+  <link rel="stylesheet" href="growth.css?v=20261206-vaccines-2">
 </head>
 <body>
   <header class="header"><a class="brand" href="#today" aria-label="Baby 首页"><span class="brand-icon" aria-hidden="true">✦</span> Baby</a><span class="header-note">陪伴宝宝，照顾自己</span></header>
@@ -97,7 +97,7 @@
         <h1 id="growth-title" tabindex="-1">北京儿童疫苗接种</h1>
         <p class="intro-text">从出生到学龄，按年龄查儿童常规接种节点。</p>
       </div>
-      <div class="daily-note"><span>接种地区</span><strong>北京</strong><small>资料核查于 2026 年 11 月 16 日</small></div>
+      <div class="daily-note"><span>接种地区</span><strong>北京</strong><small>资料核查于 2026 年 12 月 06 日</small></div>
     </section>
     <section class="growth-panel growth-age" aria-label="宝宝年龄与下一参考节点">
       <div><p class="eyebrow">宝宝年龄</p><p id="growth-age-value">尚未设置出生日期</p></div>
@@ -105,8 +105,10 @@
       <p class="growth-muted">按实际出生日期和日历估算。接种日期请看接种证与门诊预约。<a href="#today">到「今日」设置出生日期 →</a></p>
     </section>
     <nav class="growth-jumps" aria-label="按年龄查疫苗">
-      <a href="#growth/vaccines/birth">出生至 11 月龄</a>
+      <a href="#growth/vaccines/birth">0–11 月龄逐月查</a>
       <a href="#growth/vaccines/1y">1 至 6 周岁</a>
+      <a href="#growth/vaccines/table">免费 vs 自费全景表</a>
+      <a href="#growth/vaccines/pk">二选一替代对比</a>
       <a href="#growth/vaccines/grade4">学龄与青少年</a>
     </nav>
     <section class="growth-panel growth-verify" aria-labelledby="growth-verify-title">
@@ -124,6 +126,7 @@
     </details>
     <p class="growth-muted">有漏种、早产、特殊健康情况或用过其他种类疫苗时，带记录请接种门诊核对剂次和间隔。漏种通常只补缺少的剂次。</p>
     <div id="growth-vaccine-list"></div>
+    <div id="growth-vaccine-overview"></div>
     <section class="growth-panel growth-service" aria-labelledby="growth-extra-title">
       <h2 id="growth-extra-title">季节接种与入学查验</h2>
       <p><strong>流感</strong>　中国疾控中心 2026—2027 季指南建议满 6 月龄且无接种禁忌的人接种。北京本季在校中小学生属于免费人群，其他孩子的费用、剂次和预约请问门诊。<a href="https://ivdc.chinacdc.cn/cnic/fascc/202609/t20260903_1839790.htm" target="_blank" rel="noopener noreferrer">流感技术指南</a> · <a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260908_4855184.html" target="_blank" rel="noopener noreferrer">北京本季安排</a></p>
